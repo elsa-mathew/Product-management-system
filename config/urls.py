@@ -22,6 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',home,name='home'),
     path('login/',include('account.urls')),
-    
-    
+    path('product/',include('product.urls'))
+  
 ]

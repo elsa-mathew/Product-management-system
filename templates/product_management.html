@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Product management page</title>
+        <link rel="stylesheet" href="static/css/login.css">
+    </head>
+    <body>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="category_name" placeholder="Category_name"><br><br> 
+            <button type="submit">Add</button><br><br>
+        </form>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="product_name" placeholder="Product_name"><br><br>
+            <input type="text" name="sku" placeholder="SKU"><br><br>
+            <input type="number" name="price" placeholder="Price"><br><br>
+            <select name="category">
+                <option>Select option</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.category_name }}</option>
+                {% endfor %}
+            </select> <br><br>
+            <button type="submit">Add</button>
+        </form>
+        <p>{{ message }}</p>
+        <p>{{ error }}</p>
+    </body>
+</html>
