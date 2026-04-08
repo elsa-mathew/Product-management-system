@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Inventory management page</title>
+        <link rel="stylesheet" href="static/css/login.css">
+        <script>
+        function togglefilter(){
+            var box = document.getElementById("filterbox");
+
+            if (box.style.display === "none" || box.style.display === ""){
+                box.style.display = "block";
+            }
+            else {
+                box.style.display = "none";
+            }}
+        </script>
+    </head>
+    <body>
+        <h1>Stock Management</h1>
+        <form method="GET">
+            <input type="text" name="search" placeholder="Search using SKU or product name">
+            <button type="submit">search 🔍</button>
+            <button type="button" onclick="togglefilter()">Filter</button>
+            <div id="filterbox" style="display:none";>
+                <input type="checkbox" name="low_stock">
+                <label>Low Stock</label><br>
+                <input type="checkbox" name="out_of_stock">
+                <label>Out of Stock</label><br><br>
+                <button type="submit">Apply</button>
+            </div>
+        </form>
+            {% if inventory_items %}
+                <h2>Results</h2>
+                <table>
+                    <tr>
+                        <th>Product name</th>
+                        <th>SKU</th>
+                        <th>Quantity</th>
+                        <th>Add</th>
+                        <th>Reduce</th>
+                        <th>Action</th>
+                    </tr>
+                    {% for item in inventory_items %}
+                    <tr>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <td>{{ item.product_name.product_name }}</td>
+                            <td>{{ item.product_name.sku }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td><input type="number" name="add" min="0"></td>
+                            <td><input type="number" name="reduce" min="0"></td>
+                            <td>
+                                <input type="hidden" name="inventory_id" value="{{ item.id }}">
+                                <button type="submit">Update</button></td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% endif %}
+    </body>
+</html>
