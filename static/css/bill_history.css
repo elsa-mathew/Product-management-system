@@ -1,0 +1,185 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+
+.topbar {
+    height: 60px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+
+.menu-icon {
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: auto;
+}
+
+.search-bar input[type="text"] {
+    width: 220px;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+}
+
+.search-bar input[type="date"] {
+    padding: 10px;
+    border-radius: 25px;
+    border: none;
+}
+
+
+.search-bar button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+
+.search-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.search-btn:hover {
+    background: #1d4ed8;
+}
+
+
+.filter-btn {
+    background: #f59e0b;
+    color: white;
+}
+
+.filter-btn:hover {
+    background: #d97706;
+}
+
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+    background: #1e293b;
+    padding-top: 60px;
+    transition: 0.3s;
+    z-index: 1001;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 15px;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #334155;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.logout {
+    color: #f87171;
+}
+
+
+#overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+}
+
+#overlay.show {
+    display: block;
+}
+
+
+.main {
+    padding: 40px;
+}
+
+
+.table-box {
+    width: 85%;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+th {
+    background: #0f172a;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+.view-btn {
+    background: #2563eb;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.view-btn:hover {
+    background: #1d4ed8;
+}
+
+
+.empty {
+    text-align: center;
+    color: gray;
+}
+
+
+@media (max-width: 768px) {
+    .search-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .table-box {
+        width: 100%;
+    }
+}

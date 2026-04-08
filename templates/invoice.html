@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/invoice.css' %}">
+</head>
+
+<body>
+
+<div class="invoice-container">
+
+  
+    <div class="header">
+        <h1>PRODUCT MANAGEMENT SYSTEM</h1>
+        <h2>INVOICE</h2>
+    </div>
+
+    <hr>
+
+   
+    <div class="details">
+        <div>
+            <p><strong>Invoice ID:</strong> {{ invoice.id }}</p>
+            <p><strong>Staff:</strong> {{ invoice.user.username }}</p>
+        </div>
+
+        <div class="right">
+            <p><strong>Date:</strong> {{ invoice.created_at|date:"Y-m-d" }}</p>
+            <p><strong>Time:</strong> {{ invoice.created_at|time:"H:i:s" }}</p>
+        </div>
+    </div>
+
+    <hr>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>GST</th>
+                <th>Discount</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ item.product_name }}</td>
+                <td>{{ item.sku }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.price }}</td>
+                <td>18%</td>
+                <td>0%</td>
+                <td>{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+    <div class="total-box">
+        <p><strong>Subtotal:</strong> ₹ {{ invoice.total_amount }}</p>
+        <p><strong>GST:</strong> Included</p>
+        <p><strong>Discount:</strong> 0</p>
+        <h2>Grand Total: ₹ {{ invoice.total_amount }}</h2>
+    </div>
+
+    <hr>
+
+
+    <div class="footer">
+        <p>Thank you for your purchase!</p>
+    </div>
+
+  
+    <div class="print-btn">
+        <button onclick="printAndRedirect(this)">Print Invoice</button>
+    </div>
+
+</div>
+
+
+<script>
+function printAndRedirect(btn) {
+    btn.innerText = "Printing...";
+    btn.disabled = true;
+    window.print();
+}
+
+window.onafterprint = function() {
+    window.location.href = "{% url 'billing_history' %}";
+};
+</script>
+
+</body>
+</html>

@@ -1,61 +1,109 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Inventory management page</title>
-        <link rel="stylesheet" href="static/css/login.css">
-        <script>
-        function togglefilter(){
-            var box = document.getElementById("filterbox");
+<head>
+    <title>Inventory Management</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/inventory.css' %}">
+</head>
 
-            if (box.style.display === "none" || box.style.display === ""){
-                box.style.display = "block";
-            }
-            else {
-                box.style.display = "none";
-            }}
-        </script>
-    </head>
-    <body>
-        <h1>Stock Management</h1>
-        <form method="GET">
-            <input type="text" name="search" placeholder="Search using SKU or product name">
-            <button type="submit">search 🔍</button>
-            <button type="button" onclick="togglefilter()">Filter</button>
-            <div id="filterbox" style="display:none";>
-                <input type="checkbox" name="low_stock">
-                <label>Low Stock</label><br>
-                <input type="checkbox" name="out_of_stock">
-                <label>Out of Stock</label><br><br>
-                <button type="submit">Apply</button>
-            </div>
-        </form>
-            {% if inventory_items %}
-                <h2>Results</h2>
-                <table>
-                    <tr>
-                        <th>Product name</th>
-                        <th>SKU</th>
-                        <th>Quantity</th>
-                        <th>Add</th>
-                        <th>Reduce</th>
-                        <th>Action</th>
-                    </tr>
-                    {% for item in inventory_items %}
-                    <tr>
-                        <form method="POST">
-                            {% csrf_token %}
-                            <td>{{ item.product_name.product_name }}</td>
-                            <td>{{ item.product_name.sku }}</td>
-                            <td>{{ item.quantity }}</td>
-                            <td><input type="number" name="add" min="0"></td>
-                            <td><input type="number" name="reduce" min="0"></td>
-                            <td>
-                                <input type="hidden" name="inventory_id" value="{{ item.id }}">
-                                <button type="submit">Update</button></td>
-                        </form>
-                    </tr>
-                    {% endfor %}
-                </table>
-            {% endif %}
-    </body>
+<body>
+
+
+<div class="topbar">
+    <span class="menu-icon" onclick="toggleSidebar()">☰</span>
+
+    <form method="GET" class="search-bar">
+        <input type="text" name="search" placeholder="Search by SKU or Product...">
+        <button type="submit">search</button>
+    </form>
+
+    <button class="filter-btn" onclick="togglefilter()">Filter</button>
+</div>
+
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+
+<div id="sidebar" class="sidebar">
+{% if request.user.is_superuser %}
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'user' %}">Users</a>
+        <a href="{% url 'product' %}">Product</a>
+
+    {% else %}
+        <a href="{% url 'manager_dashboard' %}">Dashboard</a>
+    {% endif %}
+    <a href="{% url 'inventory' %}">Inventory</a>
+    <a href="{% url 'billing_history' %}">Billing History</a>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</div>
+</div>
+
+
+<div id="filterbox" class="filter-box">
+    <form method="GET">
+        <label><input type="checkbox" name="low_stock"> Low Stock</label><br>
+        <label><input type="checkbox" name="out_of_stock"> Out of Stock</label><br><br>
+        <button type="submit" class="apply-btn">Apply</button>
+    </form>
+</div>
+
+
+<div class="main">
+
+    {% if inventory_items %}
+    <h2>Inventory</h2>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Qty</th>
+            <th>Add</th>
+            <th>Reduce</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in inventory_items %}
+        <tr>
+            <form method="POST">
+                {% csrf_token %}
+                <td>{{ item.product_name.product_name }}</td>
+                <td>{{ item.product_name.sku }}</td>
+                <td>{{ item.quantity }}</td>
+
+                <td><input type="number" name="add" min="0"></td>
+                <td><input type="number" name="reduce" min="0"></td>
+
+                <td>
+                    <input type="hidden" name="inventory_id" value="{{ item.id }}">
+                    <button type="submit">Update</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+</div>
+
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("show");
+}
+
+function togglefilter() {
+    let box = document.getElementById("filterbox");
+    box.classList.toggle("show");
+}
+</script>
+
+</body>
 </html>

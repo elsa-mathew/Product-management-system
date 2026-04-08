@@ -1,11 +1,100 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Admin dashboard page</title>
-        <link rel="stylesheet" href="static/css/admin_dashboard.css">
-    </head>
-    <body>
-        <h1>WELCOME TO MANAGER PANAL</h1>
-        <a href="{% url 'logout' %}" class="logout">Logout</a>
-    </body>
+<head>
+    <title>Staff Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/staff_dashboard.css' %}">
+</head>
+
+<body>
+
+
+<div class="topbar">
+    <span class="menu-icon" onclick="toggleSidebar()">☰</span>
+    <div class="welcome-mini">Welcome  <span>{{ user.username }}</span></div>
+</div>
+
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- 📚 SIDEBAR -->
+<div id="sidebar" class="sidebar">
+    <a href="{% url 'staff_dashboard' %}">Dashboard</a>
+    <a href="{% url 'billing' %}">Billing</a>
+    <a href="{% url 'billing_history' %}">History</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+
+<div class="main">
+
+   
+    <div class="stats-container">
+
+        <div class="card">
+            <h2>{{ today_bills }}</h2>
+            <p>Today's Bills</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ total_products }}</h2>
+            <p>Total Products</p>
+        </div>
+
+    </div>
+
+   
+    <div class="section">
+        <h3>Low Stock Products</h3>
+
+        {% for item in low_stock_items %}
+        <div class="item">
+            <span class="low">{{ item.product_name.product_name }} ({{ item.quantity }})</span>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ item.product_name.id }}">
+                <button>Notify</button>
+            </form>
+        </div>
+        {% empty %}
+        <p class="empty">No low stock items</p>
+        {% endfor %}
+    </div>
+
+   
+    <div class="section">
+        <h3>Out of Stock Products</h3>
+
+        {% for item in out_of_stock_items %}
+        <div class="item">
+            <span class="out">{{ item.product_name.product_name }}</span>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ item.product_name.id }}">
+                <button>Notify</button>
+            </form>
+        </div>
+        {% empty %}
+        <p class="empty">No out of stock items</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("show");
+}
+</script>
+
+</body>
 </html>

@@ -1,14 +1,67 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Admin dashboard page</title>
-        <link rel="stylesheet" href="static/css/admin_dashboard.css">
-    </head>
-    <body>
-        <h1>WELCOME TO ADMIN PANAL</h1>
-        <a href="{% url 'user' %}">Users</a>
-        <a href="{% url 'product' %}">Product management</a>
-        <a href="{% url 'inventory' %}">Inventory management</a>
-        <a href="{% url 'logout' %}">Logout</a>
-    </body>
+<head>
+    <title>Admin Dashboard</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <span class="menu-icon" onclick="toggleSidebar()">☰</span>
+    <h2>PRODUCT MANAGEMENT SYSTEM</h2>
+</div>
+
+<div id="sidebar" class="sidebar">
+    <a href="{% url 'user' %}">Users</a>
+    <a href="{% url 'product' %}">Product</a>
+    <a href="{% url 'inventory' %}">Inventory</a>
+    <a href="{% url 'bill_history' %}">Bill History</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<div class="main">
+
+    <h1 class="dashboard-title">Welcome to Admin Panel</h1>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <p>{{ total_products }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Today's Bills</h3>
+            <p>{{ today_bills }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+function toggleSidebar() {
+    let sidebar = document.getElementById("sidebar");
+    let overlay = document.getElementById("overlay");
+
+    sidebar.classList.toggle("active");
+    overlay.classList.toggle("show");
+}
+
+function closeSidebar() {
+    let sidebar = document.getElementById("sidebar");
+    let overlay = document.getElementById("overlay");
+
+    sidebar.classList.remove("active");
+    overlay.classList.remove("show");
+}
+</script>
+
+</body>
 </html>

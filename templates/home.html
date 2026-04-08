@@ -1,11 +1,24 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Home page</title>
-        <link rel="stylesheet" href="static/css/home.css">
-    </head>
-    <body>
+<head>
+    <title>Home page</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
         <h1>PRODUCT MANAGEMENT SYSTEM</h1>
+        <p>Manage Product • Inventory • Billing</p>
+
         <a href="/login/" class="btn">Login</a>
-    </body>
+    </div>
+
+</div>
+
+</body>
 </html>

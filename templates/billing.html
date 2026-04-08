@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/billing.css' %}">
+</head>
+
+<body>
+
+
+<div class="topbar">
+    <span class="menu-icon" onclick="toggleSidebar()">☰</span>
+    <div class="title">Billing</div>
+</div>
+
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+
+<div id="sidebar" class="sidebar">
+    <a href="{% url 'staff_dashboard' %}">Dashboard</a>
+    <a href="{% url 'billing' %}">Billing</a>
+    <a href="{% url 'billing_history' %}">History</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+
+<div class="main">
+
+    
+    <div class="card">
+        <h3>Add Product</h3>
+
+        <form method="POST" class="form-row">
+            {% csrf_token %}
+            <input type="text" name="search" placeholder="Search SKU or Name" required>
+            <input type="number" name="quantity" min="1" placeholder="Qty" required>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+
+    {% if cart %}
+    <div class="card">
+        <h3>Cart</h3>
+
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+
+            {% for key, item in cart.items %}
+            <tr>
+                <td>{{ item.name }}</td>
+
+                <td>
+                    <form method="POST" class="inline">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ key }}">
+                        <input type="number" name="quantity" value="{{ item.quantity }}">
+                        <button name="update_qty">✔</button>
+                    </form>
+                </td>
+
+                <td>{{ item.price }}</td>
+                <td>{{ item.total }}</td>
+
+                <td>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ key }}">
+                        <button class="remove" name="remove">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="total">
+            Grand Total: <span>{{ grand_total }}</span>
+        </div>
+
+        <form method="POST" action="{% url 'checkout' %}">
+            {% csrf_token %}
+            <button class="checkout">Checkout</button>
+        </form>
+    </div>
+    {% endif %}
+
+</div>
+
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("show");
+}
+</script>
+
+</body>
+</html>

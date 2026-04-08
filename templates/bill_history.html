@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing History</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/bill_history.css' %}">
+</head>
+
+<body>
+
+
+<div class="topbar">
+    <span class="menu-icon" onclick="toggleSidebar()">☰</span>
+
+    <form method="GET" class="search-bar">
+
+     
+        <input type="text" name="search" placeholder="Search by Staff or Bill ID">
+
+        <button type="submit" name="action" value="search" class="search-btn">
+            🔍 Search
+        </button>
+
+      
+        <input type="date" name="date">
+
+        <button type="submit" name="action" value="filter" class="filter-btn">
+            Filter
+        </button>
+
+    </form>
+</div>
+
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+
+<div id="sidebar" class="sidebar">
+
+    {% if request.user.is_superuser %}
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'user' %}">Users</a>
+        <a href="{% url 'product' %}">Product</a>
+
+    {% else %}
+        <a href="{% url 'manager_dashboard' %}">Dashboard</a>
+    {% endif %}
+    <a href="{% url 'inventory' %}">Inventory</a>
+    <a href="{% url 'billing_history' %}">Billing History</a>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</div>
+
+
+<div class="main">
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Invoice ID</th>
+                <th>Staff</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Total</th>
+                <th>View</th>
+            </tr>
+
+            {% for inv in invoices %}
+            <tr>
+                <td>#{{ inv.id }}</td>
+                <td>{{ inv.user.username }}</td>
+                <td>{{ inv.created_at|date:"Y-m-d" }}</td>
+                <td>{{ inv.created_at|time:"H:i:s" }}</td>
+                <td>₹ {{ inv.total_amount }}</td>
+                <td>
+                    <a href="{% url 'invoice' inv.id %}" class="view-btn">View</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="empty">No records found</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("show");
+}
+</script>
+
+</body>
+</html>

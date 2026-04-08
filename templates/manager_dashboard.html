@@ -1,11 +1,69 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Admin dashboard page</title>
-        <link rel="stylesheet" href="static/css/admin_dashboard.css">
-    </head>
-    <body>
-        <h1>WELCOME TO MANAGER PANAL</h1>
-        <a href="{% url 'logout' %}" class="logout">Logout</a>
-    </body>
+<head>
+    <title>Manager Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/manager_dashboard.css' %}">
+</head>
+
+<body>
+
+
+<div class="topbar">
+    <span class="menu-icon" onclick="toggleSidebar()">☰</span>
+    <span class="title">Manager Dashboard</span>
+</div>
+
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+
+<div id="sidebar" class="sidebar">
+    <a href="{% url 'inventory' %}">Inventory</a>
+    <a href="{% url 'bill_history' %}">Billing History</a>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</div>
+
+
+<div class="main">
+
+  
+    <div class="cards">
+
+      
+        <div class="card">
+            <h2>{{ total_products }}</h2>
+            <p>Total Products</p>
+        </div>
+
+   
+        <div class="card warning">
+            <h2>{{ low_stock_count }}</h2>
+            <p>Low Stock</p>
+        </div>
+
+     
+        <div class="card danger">
+            <h2>{{ out_of_stock_count }}</h2>
+            <p>Out of Stock</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("show");
+}
+</script>
+
+</body>
 </html>
