@@ -6,11 +6,13 @@ from Inventory.models import Inventory
 #function for product_management logic
 def product_management(request):
 
-    message = None
-    error = None
+
     categories= Category.objects.all()
 
-    if request.method=="POST":  
+    if request.method=="POST":
+
+        message = ""
+        error = ""  
 
         #checking that the request is for adding category or product using value
         if request.POST.get('category_name'):                                    

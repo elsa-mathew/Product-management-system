@@ -30,7 +30,8 @@ def login_page(request):
             try:
                 profile = UserProfile.objects.get(name=user)
             except:
-                return render(request,'login.html',{'error' : 'User not found'})
+                error = "User not found"
+                return render(request,'login.html',{'error' : error})
 
             if profile.role=='manager':
                 return redirect('manager_dashboard')
@@ -39,7 +40,8 @@ def login_page(request):
                 return redirect('staff_dashboard')
 
         else:
-            return render(request,'login.html',{'error' : 'User not found'})
+            error = "User not found"
+            return render(request,'login.html',{'error' : error})
     
     return render(request,'login.html')
 
@@ -97,10 +99,9 @@ def staff_dashboard(request):
 
 def add_user(request):
 
-    message = None
-    error = None
+    message = ""
+    error = ""
     users = None
-
 
     search = request.GET.get('search')
     if search:
@@ -109,7 +110,7 @@ def add_user(request):
             Q(name__email__icontains=search) |
             Q(role__icontains=search)
         )
-
+    
 
     if request.method == "POST":
         username = request.POST.get("name")
@@ -150,6 +151,20 @@ def add_user(request):
         'error': error,
         'users': users
     })
+
+
+def delete_user(request, id):
+    
+
+    if request.method == "POST":
+
+        user_profile = UserProfile.objects.get(id=id)
+        user_profile.name.delete()   
+        user_profile.delete()       
+
+        message= "User deleted successfully"
+
+    return redirect('user')
 
 def logout_page(request):
     logout(request)

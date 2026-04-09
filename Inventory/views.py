@@ -6,8 +6,7 @@ from product.models import Product
 @login_required
 def inventory_management(request):
 
-    message = None
-    error = None
+    
     inventory_items= None
 
     if request.user.is_superuser:
@@ -19,10 +18,14 @@ def inventory_management(request):
     if role not in ['admin','manager']:
         return redirect('login')
 
+    message = ""
+    error = ""
+
     if request.method=="POST":
         inventory_id=request.POST.get('inventory_id')
         add_quantity=request.POST.get('add')
         reduce_quantity=request.POST.get('reduce')
+
 
         try:
             item=Inventory.objects.get(id=inventory_id)

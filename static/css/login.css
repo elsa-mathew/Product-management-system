@@ -42,11 +42,11 @@ body {
 }
 
 
-btn {
+.login-card button {
     width: 50%;
     padding: 10px;
 
-    background: rgb(255, 0, 0);
+    background: rgb(255, 255, 255);
     border: none;
     border-radius: 8px;
 

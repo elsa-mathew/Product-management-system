@@ -34,7 +34,7 @@
         <a href="{% url 'manager_dashboard' %}">Dashboard</a>
     {% endif %}
     <a href="{% url 'inventory' %}">Inventory</a>
-    <a href="{% url 'billing_history' %}">Billing History</a>
+    <a href="{% url 'bill_history' %}">Billing History</a>
     <a href="{% url 'logout' %}" class="logout">Logout</a>
 </div>
 </div>
@@ -104,6 +104,11 @@ function togglefilter() {
     box.classList.toggle("show");
 }
 </script>
-
+<script>  
+    alert("{{ error }}"); 
+</script>
+<script>  
+    alert("{{ message }}"); 
+</script>
 </body>
 </html>
