@@ -106,22 +106,3 @@ def inventory_management(request):
         'inventory_items': inventory_items
     })
 
-def send_alert(request):
-
-    if request.method == "POST":
-        product_id = request.POST.get('product_id')
-
-        try:
-            product = Product.objects.get(id=product_id)
-
-            if not StockAlert.objects.filter(product=product, status='pending').exists():
-                StockAlert.objects.create(
-                    product=product,
-                    message="Stock is low or out of stock",
-                    created_by=request.user
-                )
-
-        except Product.DoesNotExist:
-            pass
-
-    return redirect('staff_dashboard')
