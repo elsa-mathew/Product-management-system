@@ -51,7 +51,19 @@
     </div>
 
 </div>
+<h3>Low Stock Alerts</h3>
+{% for a in low_alerts %}
+<p>{{ a.product.product_name }} by {{ a.created_by.username }}</p>
+{% empty %}
+<p>No alerts</p>
+{% endfor %}
 
+<h3>Out of Stock Alerts</h3>
+{% for a in out_alerts %}
+<p>{{ a.product.product_name }} by {{ a.created_by.username }}</p>
+{% empty %}
+<p>No alerts</p>
+{% endfor %}
 
 <script>
 function toggleSidebar() {

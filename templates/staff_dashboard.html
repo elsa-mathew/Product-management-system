@@ -51,10 +51,10 @@
         <div class="item">
             <span class="low">{{ item.product_name.product_name }} ({{ item.quantity }})</span>
 
-            <form method="POST">
+            <form method="POST" action="{% url 'notify_stock' item.product_name.id %}">
                 {% csrf_token %}
-                <input type="hidden" name="product_id" value="{{ item.product_name.id }}">
-                <button>Notify</button>
+                <input type="hidden" name="type" value="low">
+                <button class="notify-btn">Notify</button>
             </form>
         </div>
         {% empty %}
@@ -70,10 +70,10 @@
         <div class="item">
             <span class="out">{{ item.product_name.product_name }}</span>
 
-            <form method="POST">
-                {% csrf_token %}
-                <input type="hidden" name="product_id" value="{{ item.product_name.id }}">
-                <button>Notify</button>
+            <form method="POST" action="{% url 'notify_stock' item.product_name.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="type" value="out">
+            <button class="notify-btn">Notify</button>
             </form>
         </div>
         {% empty %}

@@ -13,6 +13,7 @@ The Product Management and Billing System is a web-based application developed u
             2.	Manager
                 •	Responsible for inventory management
                 •	Monitors stock levels and updates quantities
+                •	Track billing history
             3.	Staff
                 •	Handles billing and invoicing
 
@@ -30,10 +31,48 @@ Frontend
 
 Database
     •	SQLite3
-        
+
 Development Tools
     •	IDE: Visual Studio Code
     •	Version Control: Git
+
+WorkFlow 
+
+        ┌───────────────┐
+        │     LOGIN     │
+        └──────┬────────┘
+               │
+        ┌──────▼────────┐
+        │  USER ROLE    │
+        │ (Admin/Manager/Staff)
+        └──────┬────────┘
+               │
+   ┌───────────┼────────────┐
+   │           │            │
+   ▼           ▼            ▼
+
+ADMIN      MANAGER       STAFF
+   │           │            │
+   │           │            │
+User Mgmt   Inventory     Billing
+Product Mgmt   Mgmt        Module
+Inventory Mgmt   │          │
+View Bill History │         │
+   │              ▼         ▼
+   │        Stock Update  Add to Cart
+   │              │         │
+   │              ▼         ▼
+   │        Low/Out Stock  Checkout
+   │              │         │
+   │              └────┬────┘
+   │                   ▼
+   │             Generate Bill
+   │                   │
+   │                   ▼
+   │                Invoice
+   │                   │
+   └──────────────► Billing History
+        
 
 Usecase / How to run the program:
 

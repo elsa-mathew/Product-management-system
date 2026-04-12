@@ -88,7 +88,7 @@ def checkout(request):
         InvoiceItem.objects.create(
             invoice=invoice,
             product_name=item['name'],
-            sku=item['sku'],
+            sku=item.get('sku', ''),
             quantity=item['quantity'],
             price=item['price'],
             total=item['total']

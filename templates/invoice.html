@@ -88,6 +88,9 @@
 
 
 <script>
+var isSuperuser = "{{ request.user.is_superuser }}";
+var role = "{{ request.user.userprofile.role|default:'' }}";
+
 function printAndRedirect(btn) {
     btn.innerText = "Printing...";
     btn.disabled = true;
@@ -95,9 +98,14 @@ function printAndRedirect(btn) {
 }
 
 window.onafterprint = function() {
-    window.location.href = "{% url 'billing_history' %}";
+
+    if (isSuperuser === "True" || role === "manager") {
+        window.location.href = "{% url 'bill_history' %}";
+    } else {
+        window.location.href = "{% url 'billing' %}";
+    }
+
 };
 </script>
-
 </body>
 </html>

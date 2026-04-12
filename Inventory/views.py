@@ -106,3 +106,23 @@ def inventory_management(request):
         'inventory_items': inventory_items
     })
 
+
+
+def inventory(request):
+
+    items = Inventory.objects.all()
+
+    low_products = Inventory.objects.filter(
+        product_name__id__in=StockAlert.objects.filter(type='low').values_list('product_id', flat=True)
+    )
+
+    out_products = Inventory.objects.filter(
+        product_name__id__in=StockAlert.objects.filter(type='out').values_list('product_id', flat=True)
+    )
+
+    return render(request, 'inventory.html', {
+        'items': items,
+        'low_products': low_products,
+        'out_products': out_products
+    })
+

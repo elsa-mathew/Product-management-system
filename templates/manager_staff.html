@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage-staff</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/manager_staff.css' %}">
+</head>
+
+<body>
+<h2>Staff under {{ manager.username }}</h2>
+
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for staff in staffs %}
+        <tr>
+            <td>{{ staff.name.username }}</td>
+            <td>{{ staff.name.email }}</td>
+            <td>{{ staff.phone }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No staff assigned</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

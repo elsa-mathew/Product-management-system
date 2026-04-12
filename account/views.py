@@ -8,6 +8,7 @@ from django.utils.timezone import now
 from product.models import Product
 from billing.models import Invoice
 from django.db.models import Q
+from django.db.models import Count
 
 
 def login_page(request):
@@ -63,7 +64,10 @@ def manager_dashboard(request):
     total_products = Product.objects.count()
     low_stock_count = Inventory.objects.filter(quantity__lt=5).count()
     out_of_stock_count = Inventory.objects.filter(quantity=0).count()
+    alerts = StockAlert.objects.all().order_by('-created_at')
 
+    low_alerts = alerts.filter(type='low')
+    out_alerts = alerts.filter(type='out')
     return render(request, 'manager_dashboard.html', {
         'total_products': total_products,
         'low_stock_count': low_stock_count,
@@ -102,15 +106,29 @@ def add_user(request):
     message = ""
     error = ""
     users = None
+    search_type = None
+
+    managers = User.objects.filter(userprofile__role='manager')
 
     search = request.GET.get('search')
+
     if search:
         users = UserProfile.objects.filter(
             Q(name__username__icontains=search) |
             Q(name__email__icontains=search) |
             Q(role__icontains=search)
         )
-    
+
+        if users.filter(role='staff').exists():
+            search_type = 'staff'
+        elif users.filter(role='manager').exists():
+            search_type = 'manager'
+
+        for user in users:
+            if user.role == "manager":
+                user.staff_count = UserProfile.objects.filter(
+                    manager=user.name
+                ).count()
 
     if request.method == "POST":
         username = request.POST.get("name")
@@ -120,9 +138,16 @@ def add_user(request):
         role = request.POST.get("role")
         photo = request.FILES.get("photo")
 
+        manager = None
+
+        if role == "staff":
+            manager_id = request.POST.get('manager')
+            if manager_id:
+                manager = User.objects.get(id=manager_id)
+
         if not username or not password or not role:
             error = "All required fields must be filled"
-        
+
         elif User.objects.filter(username=username).exists():
             error = "User already exists"
 
@@ -138,7 +163,8 @@ def add_user(request):
                     name=user,
                     role=role,
                     phone=phone,
-                    photo=photo
+                    photo=photo,
+                    manager=manager
                 )
 
                 message = "User added successfully"
@@ -149,9 +175,22 @@ def add_user(request):
     return render(request, 'user_management.html', {
         'message': message,
         'error': error,
-        'users': users
+        'users': users,
+        'managers': managers,
+        'search_type': search_type,
+        'search': search
     })
 
+def manager_staff(request, manager_id):
+
+    manager = User.objects.get(id=manager_id)
+
+    staffs = UserProfile.objects.filter(manager_id=manager_id)
+
+    return render(request, 'manager_staff.html', {
+        'manager': manager,
+        'staffs': staffs
+    })
 
 def delete_user(request, id):
     
@@ -166,7 +205,38 @@ def delete_user(request, id):
 
     return redirect('user')
 
+def assign_manager(request, id):
+
+    if request.method == "POST":
+        manager_id = request.POST.get("manager")
+
+        user_profile = UserProfile.objects.get(id=id)
+
+        if manager_id:
+            manager = User.objects.get(id=manager_id)
+            user_profile.manager = manager
+        else:
+            user_profile.manager = None
+
+        user_profile.save()
+
+    return redirect('user')
+
 def logout_page(request):
     logout(request)
     return redirect('login') 
+
+def notify_stock(request, product_id):
+
+    product = Product.objects.get(id=product_id)
+    alert_type = request.POST.get('type')
+
+    StockAlert.objects.create(
+        product=product,
+        created_by=request.user,
+        type=alert_type,
+        message="Stock issue reported"
+    )
+
+    return redirect('staff_dashboard')
 
